@@ -3943,29 +3943,29 @@ version-range@^4.15.0:
   resolved "https://registry.yarnpkg.com/version-range/-/version-range-4.15.0.tgz#89df1e921b14d37515aab5e42ed4ac0515cab2c1"
   integrity sha512-Ck0EJbAGxHwprkzFO966t4/5QkRuzh+/I1RxhLgUKKwEn+Cd8NwM60mE3AqBZg5gYODoXW0EFsQvbZjRlvdqbg==
 
-vscode-messenger-common@0.6.1, vscode-messenger-common@^0.6:
-  version "0.6.1"
-  resolved "https://registry.yarnpkg.com/vscode-messenger-common/-/vscode-messenger-common-0.6.1.tgz#18c1c2e5f3568d70bfa876a89193982c526e97bb"
-  integrity sha512-QqF+Rz44n3KRMHh4mk5WXSLJHHl+aCTkzZZ0hGl2tnzPp+F1rNv8K6K3fhwJhjkoqKhko3WgEzR88JgNUCIsCw==
+vscode-messenger-common@0.7.0, vscode-messenger-common@^0.7:
+  version "0.7.0"
+  resolved "https://registry.yarnpkg.com/vscode-messenger-common/-/vscode-messenger-common-0.7.0.tgz#9bfbc36e1d341744a6a4a1616a3907c222df7498"
+  integrity sha512-rSemYqqasuwIWjMagZsHCJdFTb2Ln+R6fGlziSYsZ+7d5pU/CEfqLB5Fs/1qVqBA2vQNBvzwfqMjn2k9dFpm1w==
 
-vscode-messenger-webview@0.6.1:
-  version "0.6.1"
-  resolved "https://registry.yarnpkg.com/vscode-messenger-webview/-/vscode-messenger-webview-0.6.1.tgz#1b08e03e992627d6b16e6ea4e5cbae0007ae9d7f"
-  integrity sha512-ynuyazyEjURr1gsNbL5EGmMcHph6Lp5vHzWj9SvVu+6KLbYD6u/HaXezhy0pNVefUvNuBDLqjod9SHlu01t94Q==
+vscode-messenger-webview@0.7.0:
+  version "0.7.0"
+  resolved "https://registry.yarnpkg.com/vscode-messenger-webview/-/vscode-messenger-webview-0.7.0.tgz#9204dce3a1b31cf6e491e4af12c1f86ba203abd8"
+  integrity sha512-J7x0PLCIDMxDPeQohkJSu/yabJk30hL9a9/W4oR6EqFtqtWSv6vJ6g5yxBQW151uggkHjimX/BH8L8pgkDSH6A==
   dependencies:
-    vscode-messenger-common "^0.6"
+    vscode-messenger-common "^0.7"
 
-vscode-messenger@0.6.1:
-  version "0.6.1"
-  resolved "https://registry.yarnpkg.com/vscode-messenger/-/vscode-messenger-0.6.1.tgz#2dfed362cc8bc9f03df49165f393c75c967c37c4"
-  integrity sha512-WBfvs6UsoQN3+q9Z5h03Ht/xPriu3ItO9BgZgr9invV0slSexLsM6PFa4ixpXELkvnNlh7mASP/VAf7DvcTeiw==
+vscode-messenger@0.7.0:
+  version "0.7.0"
+  resolved "https://registry.yarnpkg.com/vscode-messenger/-/vscode-messenger-0.7.0.tgz#15afe1cd8363a0e8b4fcd4012bf21853f32af002"
+  integrity sha512-ZcsGEwpLXBuqdPw2nTON+6rB87PTG09F99EIdnJBUsp+8YSiRBXPh91HSMOzTwzTo4DiDJHV+PZ6fqw8pN+vEA==
   dependencies:
-    vscode-messenger-common "^0.6"
+    vscode-messenger-common "^0.7"
 
-vscode-uri@3.1.0:
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/vscode-uri/-/vscode-uri-3.1.0.tgz#dd09ec5a66a38b5c3fffc774015713496d14e09c"
-  integrity sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==
+vscode-uri@3.2.0:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/vscode-uri/-/vscode-uri-3.2.0.tgz#1cb1fd3cee7426b66732afc3fb86343d596d5fb4"
+  integrity sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg==
 
 watchpack@^2.6.4:
   version "2.8.0"
