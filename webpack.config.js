@@ -7,8 +7,6 @@ const webpack = require('webpack');
 /** @typedef {import('webpack').Configuration} WebpackConfig **/
 /** @type {WebpackConfig} */
 const common = {
-    mode: 'development',
-    devtool: 'inline-source-map',
     module: {
         rules: [
             {
@@ -37,7 +35,7 @@ const common = {
 };
 
 /** @type {WebpackConfig[]} */
-module.exports = [
+const configurations = [
     {
         ...common,
         target: 'node',
@@ -91,3 +89,17 @@ module.exports = [
         ]
     }
 ];
+
+/**
+ * @param {unknown} _env
+ * @param {{ mode?: WebpackConfig['mode'] }} [argv]
+ * @returns {WebpackConfig[]}
+ */
+module.exports = (_env, argv) => {
+    const mode = argv?.mode ?? 'development';
+    return configurations.map(config => ({
+        ...config,
+        mode,
+        devtool: mode === 'development' ? 'inline-source-map' : false
+    }));
+};
