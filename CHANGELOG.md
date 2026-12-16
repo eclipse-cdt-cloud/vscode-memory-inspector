@@ -2,6 +2,7 @@
 
 ## 1.3.1
 - Fixed [#197](https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/issues/197): Store and apply memory files in browser extension hosts. ([Huy Nguyen](https://github.com/huygiatunguyen))
+- Fixed [#200](https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/issues/200): Reduced the webview download size by excluding source maps from the release package. ([Jens Reinecke](https://github.com/jreineckearm))
 
 ## 1.3.0
 - Implemented [#102](https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/issues/102): Allow to set data breakpoints in memory view via context menu. ([Haydar Metin](https://github.com/haydar-metin))
