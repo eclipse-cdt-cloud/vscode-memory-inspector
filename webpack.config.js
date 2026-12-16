@@ -5,8 +5,8 @@ const path = require('path');
 const webpack = require('webpack');
 
 /** @typedef {import('webpack').Configuration} WebpackConfig **/
-/** @type {WebpackConfig} */
-const common = {
+/** @param {boolean} cssSourceMaps @returns {WebpackConfig} */
+const common = cssSourceMaps => ({
     module: {
         rules: [
             {
@@ -23,8 +23,12 @@ const common = {
             {
                 test: /\.css$/i,
                 use: [
-                  "style-loader",
-                  "css-loader",
+                    "style-loader",
+                    {
+                        loader: "css-loader",
+                        // CSS loader embeds its source maps in the JavaScript bundle.
+                        options: { sourceMap: cssSourceMaps }
+                    },
                 ],
             },
         ]
@@ -32,12 +36,11 @@ const common = {
     externals: {
         vscode: 'commonjs vscode'
     }
-};
+});
 
 /** @type {WebpackConfig[]} */
 const configurations = [
     {
-        ...common,
         target: 'node',
         entry: {
             extension: './src/entry-points/desktop/extension.ts'
@@ -52,7 +55,6 @@ const configurations = [
         }
     },
     {
-        ...common,
         target: 'webworker',
         entry: {
             extension: './src/entry-points/browser/extension.ts'
@@ -67,7 +69,6 @@ const configurations = [
         }
     },
     {
-        ...common,
         target: 'web',
         entry: {
             memory: './src/webview/memory-webview-view.tsx'
@@ -97,9 +98,13 @@ const configurations = [
  */
 module.exports = (_env, argv) => {
     const mode = argv?.mode ?? 'development';
+    const development = mode === 'development';
+    const devtool = development ? 'inline-source-map' : mode === 'production' && 'hidden-source-map';
+    const commonConfig = common(development);
     return configurations.map(config => ({
+        ...commonConfig,
         ...config,
         mode,
-        devtool: mode === 'development' ? 'inline-source-map' : false
+        devtool
     }));
 };
