@@ -1,5 +1,8 @@
 # Change Log
 
+## 1.3.1
+- Fixed [#197](https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/issues/197): Store and apply memory files in browser extension hosts. ([Huy Nguyen](https://github.com/huygiatunguyen))
+
 ## 1.3.0
 - Implemented [#102](https://github.com/eclipse-cdt-cloud/vscode-memory-inspector/issues/102): Allow to set data breakpoints in memory view via context menu. ([Haydar Metin](https://github.com/haydar-metin))
   - Note: This feature currently has experimental status and needs to be enabled through the extension setting `memory-inspector.dataBreakpoints`.
