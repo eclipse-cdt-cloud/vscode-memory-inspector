@@ -99,7 +99,7 @@ const configurations = [
 module.exports = (_env, argv) => {
     const mode = argv?.mode ?? 'development';
     const development = mode === 'development';
-    const devtool = development ? 'inline-source-map' : mode === 'production' && 'hidden-source-map';
+    const devtool = development ? 'inline-source-map' : mode === 'production' && 'source-map';
     const commonConfig = common(development);
     return configurations.map(config => ({
         ...commonConfig,
