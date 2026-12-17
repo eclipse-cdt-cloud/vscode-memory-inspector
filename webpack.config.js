@@ -5,10 +5,8 @@ const path = require('path');
 const webpack = require('webpack');
 
 /** @typedef {import('webpack').Configuration} WebpackConfig **/
-/** @type {WebpackConfig} */
-const common = {
-    mode: 'development',
-    devtool: 'inline-source-map',
+/** @param {boolean} cssSourceMaps @returns {WebpackConfig} */
+const common = cssSourceMaps => ({
     module: {
         rules: [
             {
@@ -25,8 +23,12 @@ const common = {
             {
                 test: /\.css$/i,
                 use: [
-                  "style-loader",
-                  "css-loader",
+                    "style-loader",
+                    {
+                        loader: "css-loader",
+                        // CSS loader embeds its source maps in the JavaScript bundle.
+                        options: { sourceMap: cssSourceMaps }
+                    },
                 ],
             },
         ]
@@ -34,12 +36,11 @@ const common = {
     externals: {
         vscode: 'commonjs vscode'
     }
-};
+});
 
 /** @type {WebpackConfig[]} */
-module.exports = [
+const configurations = [
     {
-        ...common,
         target: 'node',
         entry: {
             extension: './src/entry-points/desktop/extension.ts'
@@ -54,7 +55,6 @@ module.exports = [
         }
     },
     {
-        ...common,
         target: 'webworker',
         entry: {
             extension: './src/entry-points/browser/extension.ts'
@@ -69,7 +69,6 @@ module.exports = [
         }
     },
     {
-        ...common,
         target: 'web',
         entry: {
             memory: './src/webview/memory-webview-view.tsx'
@@ -91,3 +90,21 @@ module.exports = [
         ]
     }
 ];
+
+/**
+ * @param {unknown} _env
+ * @param {{ mode?: WebpackConfig['mode'] }} [argv]
+ * @returns {WebpackConfig[]}
+ */
+module.exports = (_env, argv) => {
+    const mode = argv?.mode ?? 'development';
+    const development = mode === 'development';
+    const devtool = development ? 'inline-source-map' : mode === 'production' && 'source-map';
+    const commonConfig = common(development);
+    return configurations.map(config => ({
+        ...commonConfig,
+        ...config,
+        mode,
+        devtool
+    }));
+};
