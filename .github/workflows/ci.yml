@@ -23,9 +23,9 @@ jobs:
         with:
           node-version: 22.x
       - name: Build
+        # 'package' includes building the extension
         run: |
           yarn install --ignore-scripts
-          yarn build
           yarn package
       - uses: actions/upload-artifact@v4
         with:
