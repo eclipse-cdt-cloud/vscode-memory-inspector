@@ -25,8 +25,9 @@
     "prepare": "yarn build",
     "clean": "git clean -f -x ./node_modules ./dist",
     "build": "webpack --mode production && yarn lint",
-    "watch": "webpack -w --mode development ",
+    "watch": "webpack -w --mode development",
     "lint": "eslint . --ext .ts,.tsx",
+    "vscode:prepublish": "yarn build",
     "package": "vsce package --yarn",
     "serve": "serve --cors -p 3333",
     "test": "mocha"
